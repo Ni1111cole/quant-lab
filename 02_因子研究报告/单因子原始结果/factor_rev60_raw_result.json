@@ -1,0 +1,218 @@
+{
+  "factor_id": "REV60-RAW-CSI500",
+  "formula": "-1.0 * ((close / close.shift(60)) - 1.0)",
+  "universe": "中证500(000905)最新成分股，剔除上市<60有效交易日与停牌日",
+  "signal_timing": "T日收盘后形成信号，预测T+1收益（F10无未来函数）",
+  "panel": "data/csi500_hfq/csi500_hfq.parquet",
+  "window": 60,
+  "variant": "raw",
+  "run_time": "2026-10-23 19:16 (GMT+8)",
+  "ic": {
+    "ic_mean": 0.015820396336074606,
+    "ic_std": 0.21134986956035068,
+    "icir": 0.07485406245570032,
+    "t_stat": 2.482628391993871,
+    "ic_win_rate": 0.5272727272727272,
+    "ic_pearson_mean": -0.002999744947586162,
+    "n_days": 1100,
+    "avg_xs_n": 481.23636363636365
+  },
+  "groups": {
+    "group_mean_ret_bp": [
+      5.315,
+      9.209,
+      4.052,
+      5.399,
+      6.835,
+      5.639,
+      4.608,
+      5.162,
+      3.304,
+      7.099
+    ],
+    "monotonicity_score": -0.16363636363636364,
+    "spread_g10_g1_bp": 1.785,
+    "days_used": 1100
+  },
+  "turnover": {
+    "turnover_daily_mean": 0.15419449873587335,
+    "turnover_annualized": 38.85701368144009,
+    "turnover_daily_median": 0.1493561295237655,
+    "n_days": 1100
+  },
+  "thresholds": {
+    "ic_mean_abs_ge_0.03": false,
+    "icir_abs_ge_0.5": false,
+    "monotonicity_ge_0.6_dir_ok": false,
+    "turnover_le_20x": false
+  },
+  "hard_pass": false,
+  "grade": "D",
+  "antioverfit": {
+    "subsample": {
+      "full_ic_mean": 0.0158,
+      "by_year": [
+        {
+          "year": "2022",
+          "n_days": 182,
+          "ic_mean": 0.0285,
+          "sign_ok": true,
+          "mag_ok": true
+        },
+        {
+          "year": "2023",
+          "n_days": 242,
+          "ic_mean": 0.0013,
+          "sign_ok": true,
+          "mag_ok": false
+        },
+        {
+          "year": "2024",
+          "n_days": 242,
+          "ic_mean": 0.0064,
+          "sign_ok": true,
+          "mag_ok": false
+        },
+        {
+          "year": "2025",
+          "n_days": 243,
+          "ic_mean": 0.0304,
+          "sign_ok": true,
+          "mag_ok": true
+        },
+        {
+          "year": "2026",
+          "n_days": 191,
+          "ic_mean": 0.0156,
+          "sign_ok": true,
+          "mag_ok": true
+        }
+      ],
+      "pass_sign": true,
+      "pass_mag": false,
+      "pass": false
+    },
+    "walk_forward": {
+      "n_segments": 13,
+      "segments": [
+        {
+          "seg": 1,
+          "start": "2023-04-19",
+          "end": "2023-07-21",
+          "ic_mean": 0.0102,
+          "icir": 0.0424,
+          "n": 63
+        },
+        {
+          "seg": 2,
+          "start": "2023-07-24",
+          "end": "2023-10-26",
+          "ic_mean": -0.0039,
+          "icir": -0.0187,
+          "n": 63
+        },
+        {
+          "seg": 3,
+          "start": "2023-10-27",
+          "end": "2024-01-24",
+          "ic_mean": -0.0195,
+          "icir": -0.1064,
+          "n": 63
+        },
+        {
+          "seg": 4,
+          "start": "2024-01-25",
+          "end": "2024-05-07",
+          "ic_mean": -0.0024,
+          "icir": -0.0076,
+          "n": 63
+        },
+        {
+          "seg": 5,
+          "start": "2024-05-08",
+          "end": "2024-08-05",
+          "ic_mean": -0.0061,
+          "icir": -0.0291,
+          "n": 63
+        },
+        {
+          "seg": 6,
+          "start": "2024-08-06",
+          "end": "2024-11-11",
+          "ic_mean": -0.0051,
+          "icir": -0.0261,
+          "n": 63
+        },
+        {
+          "seg": 7,
+          "start": "2024-11-12",
+          "end": "2025-02-17",
+          "ic_mean": 0.0536,
+          "icir": 0.2297,
+          "n": 63
+        },
+        {
+          "seg": 8,
+          "start": "2025-02-18",
+          "end": "2025-05-21",
+          "ic_mean": 0.0483,
+          "icir": 0.2999,
+          "n": 63
+        },
+        {
+          "seg": 9,
+          "start": "2025-05-22",
+          "end": "2025-08-19",
+          "ic_mean": 0.028,
+          "icir": 0.1523,
+          "n": 63
+        },
+        {
+          "seg": 10,
+          "start": "2025-08-20",
+          "end": "2025-11-24",
+          "ic_mean": 0.0391,
+          "icir": 0.1537,
+          "n": 63
+        },
+        {
+          "seg": 11,
+          "start": "2025-11-25",
+          "end": "2026-03-03",
+          "ic_mean": 0.0015,
+          "icir": 0.009,
+          "n": 63
+        },
+        {
+          "seg": 12,
+          "start": "2026-03-04",
+          "end": "2026-06-04",
+          "ic_mean": 0.0233,
+          "icir": 0.1328,
+          "n": 63
+        },
+        {
+          "seg": 13,
+          "start": "2026-06-05",
+          "end": "2026-09-02",
+          "ic_mean": 0.0396,
+          "icir": 0.1777,
+          "n": 63
+        }
+      ],
+      "sign_consistency": false,
+      "pooled_oos_ic_mean": 0.0159,
+      "pooled_oos_icir": 0.6619,
+      "late_minus_early_ic": 0.0269,
+      "decay_slope_per_segment": 0.00117,
+      "systematic_decay": false
+    },
+    "placebo": {
+      "n_perm": 200,
+      "null_ic_mean": -0.00011,
+      "null_ic_std": 0.00138,
+      "null_abs_mean": 0.00113,
+      "null_max_abs": 0.00357
+    }
+  }
+}

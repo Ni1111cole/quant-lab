@@ -1,0 +1,411 @@
+{
+  "generated_at": "2026-12-16 17:00 (GMT+8)",
+  "cost_mode": "F8_EXAMPLE",
+  "status": "RESEARCH_ONLY_ALL_PENDING_VERIFICATION",
+  "live_verdict": "REJECT",
+  "baseline_id": "BL-DEFAULT-001",
+  "scope": {
+    "train_year": 2023,
+    "oos_years": [
+      2024,
+      2025
+    ],
+    "oos_segments": 2,
+    "oos_gap": "OOS仅2段 < F9.1要求的3段 → 全部【待验证】",
+    "factors": [
+      "direction",
+      "strength",
+      "Surprise_Score",
+      "Purity_Score",
+      "Tail_Risk_Flag",
+      "mom20",
+      "rev5",
+      "vol20"
+    ],
+    "n_events": 700,
+    "entry_range": [
+      "2023-01-05",
+      "2025-04-25"
+    ],
+    "cost": "F8_EXAMPLE：佣金max(额×0.00025,5)双边 + 卖出印花税0.0005 + 过户费0.00001 + 滑点0.001双边",
+    "direction": "训练2023 IC符号，方向只在组合贡献层乘一次",
+    "annualization": "唯一入场桶数 / 跨度年数（年化因子≈31.33）",
+    "L1_baseline": "多空各半等权gross=1，无选股/封顶/波动缩放",
+    "L2_constrained": "按|score|取前10 → 单票封顶20% → 波动目标15%（T-1协方差ddof=1×√252）",
+    "data_gaps": [
+      "无账户当日P&L/当前持仓/行业映射/止损",
+      "最新事件2025-04-25非当前行情",
+      "无流通股本→换手率仅代理",
+      "OOS仅2段"
+    ]
+  },
+  "anchors": [
+    {
+      "name": "F8_roundtrip_anchor_3010",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "L1_vs_withcost_direction",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L2_vs_riskconstraints_direction",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_strength",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L2_vs_riskconstraints_strength",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_Surprise_Score",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L2_vs_riskconstraints_Surprise_Score",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_Purity_Score",
+      "pass": true,
+      "detail": 1.1102230246251565e-16
+    },
+    {
+      "name": "L2_vs_riskconstraints_Purity_Score",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_Tail_Risk_Flag",
+      "pass": true,
+      "detail": 4.440892098500626e-16
+    },
+    {
+      "name": "L2_vs_riskconstraints_Tail_Risk_Flag",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_mom20",
+      "pass": true,
+      "detail": 2.7755575615628914e-17
+    },
+    {
+      "name": "L2_vs_riskconstraints_mom20",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_rev5",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L2_vs_riskconstraints_rev5",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L1_vs_withcost_vol20",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "L2_vs_riskconstraints_vol20",
+      "pass": true,
+      "detail": 0.0
+    }
+  ],
+  "matrix": {
+    "A_hold_x_pos": {
+      "n_cells": 72,
+      "judges": {
+        "direction": {
+          "available": true,
+          "best_cell": "H=20, max_pos=10",
+          "best_sharpe": 0.1917336372755926,
+          "worst_sharpe": -0.3358848486317879,
+          "sharpe_range": 0.5276184859073805,
+          "positive_share": 0.4444444444444444,
+          "on_edge": false,
+          "neighbor_decay_ratio": 0.010417243580951635,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%）"
+        },
+        "strength": {
+          "available": true,
+          "best_cell": "H=40, max_pos=20",
+          "best_sharpe": 2.060314483900151,
+          "worst_sharpe": 0.17578200581243314,
+          "sharpe_range": 1.884532478087718,
+          "positive_share": 1.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.45347761708048734,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（最优在边角且邻域Sharpe中位数不足最优50%）"
+        },
+        "Surprise_Score": {
+          "available": true,
+          "best_cell": "H=10, max_pos=20",
+          "best_sharpe": 1.5981853085787918,
+          "worst_sharpe": -0.3531111773988746,
+          "sharpe_range": 1.9512964859776665,
+          "positive_share": 0.6666666666666666,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.6011878832257185,
+          "axis1_stable": true,
+          "verdict": "矩阵内部平坦，参数稳健性可接受"
+        },
+        "Purity_Score": {
+          "available": true,
+          "best_cell": "H=10, max_pos=20",
+          "best_sharpe": 0.26480030317203224,
+          "worst_sharpe": -1.5632284888499357,
+          "sharpe_range": 1.828028792021968,
+          "positive_share": 0.3333333333333333,
+          "on_edge": true,
+          "neighbor_decay_ratio": -2.503826719250913,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（最优在边角且邻域Sharpe中位数不足最优50%；正Sharpe单元格占比<50%）"
+        },
+        "Tail_Risk_Flag": {
+          "available": true,
+          "best_cell": "H=40, max_pos=20",
+          "best_sharpe": -0.6237255546842809,
+          "worst_sharpe": -2.139375125380077,
+          "sharpe_range": 1.5156495706957958,
+          "positive_share": 0.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 1.7510029666722988,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%）"
+        },
+        "mom20": {
+          "available": true,
+          "best_cell": "H=10, max_pos=5",
+          "best_sharpe": 1.443933289393271,
+          "worst_sharpe": -0.7191678803729098,
+          "sharpe_range": 2.163101169766181,
+          "positive_share": 0.5555555555555556,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.5479064717791298,
+          "axis1_stable": true,
+          "verdict": "矩阵内部平坦，参数稳健性可接受"
+        },
+        "rev5": {
+          "available": true,
+          "best_cell": "H=10, max_pos=10",
+          "best_sharpe": 0.4230720304251558,
+          "worst_sharpe": -0.6437447567857941,
+          "sharpe_range": 1.06681678721095,
+          "positive_share": 0.3333333333333333,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.6328927708803358,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%）"
+        },
+        "vol20": {
+          "available": true,
+          "best_cell": "H=40, max_pos=10",
+          "best_sharpe": 1.3244305170654995,
+          "worst_sharpe": 0.47101110360995885,
+          "sharpe_range": 0.8534194134555406,
+          "positive_share": 1.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.9364721779937388,
+          "axis1_stable": true,
+          "verdict": "矩阵内部平坦，参数稳健性可接受"
+        }
+      }
+    },
+    "B_weight_x_vol": {
+      "n_cells": 72,
+      "judges": {
+        "direction": {
+          "available": true,
+          "best_cell": "max_w=0.2, target_vol=0.2",
+          "best_sharpe": 0.3075086222415587,
+          "worst_sharpe": -0.20652005751049954,
+          "sharpe_range": 0.5140286797520582,
+          "positive_share": 0.7777777777777778,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.623506540655563,
+          "axis1_stable": false,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（固定一轴时另一轴无稳定最优值）"
+        },
+        "strength": {
+          "available": true,
+          "best_cell": "max_w=0.3, target_vol=0.2",
+          "best_sharpe": 0.4777630559722626,
+          "worst_sharpe": -0.1864995293700542,
+          "sharpe_range": 0.6642625853423167,
+          "positive_share": 0.6666666666666666,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.6550703562500858,
+          "axis1_stable": false,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（固定一轴时另一轴无稳定最优值）"
+        },
+        "Surprise_Score": {
+          "available": true,
+          "best_cell": "max_w=0.1, target_vol=0.1",
+          "best_sharpe": 0.5197564050340491,
+          "worst_sharpe": 0.24917151817858843,
+          "sharpe_range": 0.27058488685546067,
+          "positive_share": 1.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.8984782901699905,
+          "axis1_stable": false,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（固定一轴时另一轴无稳定最优值）"
+        },
+        "Purity_Score": {
+          "available": true,
+          "best_cell": "max_w=0.1, target_vol=0.2",
+          "best_sharpe": -1.1569297904903968,
+          "worst_sharpe": -1.522842688048211,
+          "sharpe_range": 0.3659128975578143,
+          "positive_share": 0.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 1.1483486669468481,
+          "axis1_stable": false,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%；固定一轴时另一轴无稳定最优值）"
+        },
+        "Tail_Risk_Flag": {
+          "available": true,
+          "best_cell": "max_w=0.3, target_vol=0.1",
+          "best_sharpe": -0.919051060999729,
+          "worst_sharpe": -1.9475014942005235,
+          "sharpe_range": 1.0284504332007947,
+          "positive_share": 0.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 1.2445776230670884,
+          "axis1_stable": true,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%）"
+        },
+        "mom20": {
+          "available": true,
+          "best_cell": "max_w=0.1, target_vol=0.2",
+          "best_sharpe": 0.4120267669877677,
+          "worst_sharpe": -0.3106127566912554,
+          "sharpe_range": 0.7226395236790231,
+          "positive_share": 0.5555555555555556,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.8676346592256136,
+          "axis1_stable": true,
+          "verdict": "矩阵内部平坦，参数稳健性可接受"
+        },
+        "rev5": {
+          "available": true,
+          "best_cell": "max_w=0.2, target_vol=0.15",
+          "best_sharpe": -0.35725797919619545,
+          "worst_sharpe": -0.5906070236340291,
+          "sharpe_range": 0.2333490444378336,
+          "positive_share": 0.0,
+          "on_edge": false,
+          "neighbor_decay_ratio": 1.2058610019082838,
+          "axis1_stable": false,
+          "verdict": "绩效依赖特定参数组合，过拟合风险高（正Sharpe单元格占比<50%；固定一轴时另一轴无稳定最优值）"
+        },
+        "vol20": {
+          "available": true,
+          "best_cell": "max_w=0.3, target_vol=0.15",
+          "best_sharpe": 0.7837125959745627,
+          "worst_sharpe": 0.372932187299491,
+          "sharpe_range": 0.41078040867507165,
+          "positive_share": 1.0,
+          "on_edge": true,
+          "neighbor_decay_ratio": 0.9791251404684658,
+          "axis1_stable": true,
+          "verdict": "矩阵内部平坦，参数稳健性可接受"
+        }
+      }
+    },
+    "C_comm_x_slip": {
+      "n_cells": 72,
+      "judges": {
+        "direction": {
+          "available": true,
+          "sharpe_at_base": 0.1917336372755926,
+          "sharpe_at_low_cost": 0.2535729206687794,
+          "sharpe_at_double_cost": 0.0675509811897735,
+          "decay_base_to_double": 0.6476832018125354,
+          "verdict": "成本×2后Sharpe仍为正(0.068)，成本敏感可忽略",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "strength": {
+          "available": true,
+          "sharpe_at_base": 0.17578200581243314,
+          "sharpe_at_low_cost": 0.25191445492487513,
+          "sharpe_at_double_cost": 0.024038185491603005,
+          "decay_base_to_double": 0.8632500216361579,
+          "verdict": "成本×2后Sharpe仍为正(0.024)，成本敏感可忽略",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "Surprise_Score": {
+          "available": true,
+          "sharpe_at_base": 0.42178902277716857,
+          "sharpe_at_low_cost": 0.4848237060667717,
+          "sharpe_at_double_cost": 0.29585746227548926,
+          "decay_base_to_double": 0.29856528667463456,
+          "verdict": "成本×2后Sharpe仍为正(0.296)，成本敏感可忽略",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "Purity_Score": {
+          "available": true,
+          "sharpe_at_base": -1.4896224871760708,
+          "sharpe_at_low_cost": -1.4026263500767118,
+          "sharpe_at_double_cost": -1.6629436589620474,
+          "decay_base_to_double": null,
+          "verdict": "基准成本下Sharpe已为负，成本非主因，因子本身无正收益",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "Tail_Risk_Flag": {
+          "available": true,
+          "sharpe_at_base": -1.309127443460308,
+          "sharpe_at_low_cost": -1.246878107476676,
+          "sharpe_at_double_cost": -1.4333247868805055,
+          "decay_base_to_double": null,
+          "verdict": "基准成本下Sharpe已为负，成本非主因，因子本身无正收益",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "mom20": {
+          "available": true,
+          "sharpe_at_base": 0.10439868103657665,
+          "sharpe_at_low_cost": 0.1589838881483664,
+          "sharpe_at_double_cost": -0.005259032906306592,
+          "decay_base_to_double": 1.0503745148318882,
+          "verdict": "成本×2后Sharpe转负(-0.005)，对成本敏感",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "rev5": {
+          "available": true,
+          "sharpe_at_base": -0.35725797919619545,
+          "sharpe_at_low_cost": -0.29487195042512804,
+          "sharpe_at_double_cost": -0.4827425043591967,
+          "decay_base_to_double": null,
+          "verdict": "基准成本下Sharpe已为负，成本非主因，因子本身无正收益",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        },
+        "vol20": {
+          "available": true,
+          "sharpe_at_base": 0.6197942159550156,
+          "sharpe_at_low_cost": 0.6837440956771521,
+          "sharpe_at_double_cost": 0.49231707902813965,
+          "decay_base_to_double": 0.20567655141868602,
+          "verdict": "成本×2后Sharpe仍为正(0.492)，成本敏感可忽略",
+          "_note": "成本矩阵最优必在最低成本角(0.5,0.5)，为单调必然，不判为过拟合"
+        }
+      }
+    }
+  },
+  "conclusion": "含成本回测与参数矩阵口径完全对齐已交付模块；全部因子【待验证】，实盘REJECT。"
+}

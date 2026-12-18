@@ -1,0 +1,1215 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01 09:50 (GMT+8)",
+    "backtest_range": "2023-02-13~2025-03-05",
+    "frequency": "日频 open-to-open",
+    "adjustment": "后复权",
+    "cost_model": "佣金万2.5双边最低5元 + 印花税卖出0.05% + 过户费0.001%双边 + 滑点0.1%双边",
+    "initial_capital": 10000000.0,
+    "risk_free": 0.0,
+    "execution": "公告日后一交易日开盘入场，T+20交易日开盘出场；组合权重在开盘确定",
+    "data_source": "业绩预告 akshare(stock_yjyg_em)；行情 baostock(adjustflag=2后复权)",
+    "source_pull_time": "2026-11-27 10:57 (GMT+8)",
+    "oos_events": 466,
+    "n_stocks": 229,
+    "factor_direction": {
+      "t_dir_x_str": {
+        "train_ic": -0.18346730505832354,
+        "direction": -1.0,
+        "train_mean": -0.16036866359447002,
+        "train_std": 0.72302223645693
+      },
+      "t_surprise": {
+        "train_ic": -0.06720734508440024,
+        "direction": -1.0,
+        "train_mean": -0.1152073732718894,
+        "train_std": 0.4191268940434727
+      },
+      "t_purity": {
+        "train_ic": -0.018415629815429175,
+        "direction": -1.0,
+        "train_mean": -0.3456221198156682,
+        "train_std": 0.47557067835469335
+      },
+      "t_negtail": {
+        "train_ic": 0.07551096477169612,
+        "direction": 1.0,
+        "train_mean": -0.3271889400921659,
+        "train_std": 0.4691868898152093
+      },
+      "k_mom20": {
+        "train_ic": -0.03503533403426331,
+        "direction": -1.0,
+        "train_mean": 0.04167704276660901,
+        "train_std": 0.09179208858847268
+      },
+      "k_rev5": {
+        "train_ic": 0.07137423475858287,
+        "direction": 1.0,
+        "train_mean": -0.03254278210847211,
+        "train_std": 0.04787190817889427
+      },
+      "k_vol20": {
+        "train_ic": -0.15102744273822089,
+        "direction": -1.0,
+        "train_mean": 0.02173204630804152,
+        "train_std": 0.0110101264708134
+      }
+    }
+  },
+  "results": {
+    "t_dir_x_str": {
+      "ls": {
+        "ann_return": 0.039968696471375464,
+        "ann_vol": 0.08567814150273308,
+        "sharpe": 0.5001475808475078,
+        "max_drawdown": -0.10752287246831416,
+        "win_rate": 0.17670682730923695,
+        "turnover_daily": 0.029595549058836643,
+        "turnover_annual_x": 7.458078362826834,
+        "cost_drag": 0.015008638296578836,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.030174556454624746,
+            "max_drawdown": -0.0521368939737934,
+            "turnover_daily": 0.022874098953736578,
+            "sharpe": 0.4079381529947359
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.05255809926576838,
+            "max_drawdown": -0.10559598212844712,
+            "turnover_daily": 0.025976274020771153,
+            "sharpe": 0.5915044873213158
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.25578244298961506,
+        "ann_vol": 0.22127691885138384,
+        "sharpe": -1.2225740853948905,
+        "max_drawdown": -0.5073524739987326,
+        "win_rate": 0.15863453815261044,
+        "turnover_daily": 0.04585985225772425,
+        "turnover_annual_x": 11.556682768946512,
+        "cost_drag": 0.015393340711190695,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.26120867502635103,
+            "max_drawdown": -0.3222438243382013,
+            "turnover_daily": 0.040413244585067384,
+            "sharpe": -1.4545007766770812
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.25916978698462245,
+            "max_drawdown": -0.3266725383649123,
+            "turnover_daily": 0.039952668999202315,
+            "sharpe": -1.0880618785609442
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2414
+      }
+    },
+    "t_surprise": {
+      "ls": {
+        "ann_return": 0.10302663496457032,
+        "ann_vol": 0.09113516443411579,
+        "sharpe": 1.121526978691909,
+        "max_drawdown": -0.06896375000797628,
+        "win_rate": 0.20883534136546184,
+        "turnover_daily": 0.028203817260523085,
+        "turnover_annual_x": 7.107361949651818,
+        "cost_drag": 0.01554575860098839,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.1254042149130392,
+            "max_drawdown": -0.06896375000797628,
+            "turnover_daily": 0.022508593526010503,
+            "sharpe": 1.3675078675096222
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.09367762978368965,
+            "max_drawdown": -0.06635855148017733,
+            "turnover_daily": 0.0241401818442253,
+            "sharpe": 0.9833918092893186
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.24335199097322047,
+        "ann_vol": 0.23504717809963008,
+        "sharpe": -1.0668725578640628,
+        "max_drawdown": -0.508080703637753,
+        "win_rate": 0.1646586345381526,
+        "turnover_daily": 0.045892101286365616,
+        "turnover_annual_x": 11.564809524164135,
+        "cost_drag": 0.015641677462888803,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.2575867060602487,
+            "max_drawdown": -0.32671669485559307,
+            "turnover_daily": 0.04046815162145221,
+            "sharpe": -1.3749230261568326
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.2305891139490236,
+            "max_drawdown": -0.32451337646719713,
+            "turnover_daily": 0.03985468554776778,
+            "sharpe": -0.8656904614055803
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2414
+      }
+    },
+    "t_purity": {
+      "ls": {
+        "ann_return": -0.0279584991704932,
+        "ann_vol": 0.07982073912788844,
+        "sharpe": -0.31545441089654713,
+        "max_drawdown": -0.12774938371950406,
+        "win_rate": 0.1746987951807229,
+        "turnover_daily": 0.03122762638056449,
+        "turnover_annual_x": 7.869361847902252,
+        "cost_drag": 0.014895145800472687,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.023942316822560095,
+            "max_drawdown": -0.05323433279062706,
+            "turnover_daily": 0.02569233859802266,
+            "sharpe": 0.3521101951410387
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.09421293094590277,
+            "max_drawdown": -0.12774938371950406,
+            "turnover_daily": 0.026736505051171155,
+            "sharpe": -1.1031835907224719
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.28304737717543915,
+        "ann_vol": 0.2264999876971368,
+        "sharpe": -1.3537242011869128,
+        "max_drawdown": -0.5432140089555401,
+        "win_rate": 0.15461847389558234,
+        "turnover_daily": 0.04601816352877094,
+        "turnover_annual_x": 11.596577209250276,
+        "cost_drag": 0.014845295173999462,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.3069321155797645,
+            "max_drawdown": -0.3698736982035412,
+            "turnover_daily": 0.04044527894451573,
+            "sharpe": -1.7875454389343752
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.2692560116902185,
+            "max_drawdown": -0.3450734434461299,
+            "turnover_daily": 0.03998345969158288,
+            "sharpe": -1.084955706950798
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "t_negtail": {
+      "ls": {
+        "ann_return": -0.021051976369434344,
+        "ann_vol": 0.08748092597189461,
+        "sharpe": -0.19932516207378037,
+        "max_drawdown": -0.11720367517110264,
+        "win_rate": 0.18875502008032127,
+        "turnover_daily": 0.029988448938862884,
+        "turnover_annual_x": 7.557089132593447,
+        "cost_drag": 0.013912989992343916,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.052291037869765855,
+            "max_drawdown": -0.07837178164987568,
+            "turnover_daily": 0.025203910648009562,
+            "sharpe": 0.6273315576522311
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.06925174855599714,
+            "max_drawdown": -0.11631431689644822,
+            "turnover_daily": 0.024426916754601073,
+            "sharpe": -0.7397526806733052
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.2358853455838309,
+        "ann_vol": 0.22040478942052832,
+        "sharpe": -1.1089619826300272,
+        "max_drawdown": -0.48492669936722965,
+        "win_rate": 0.15863453815261044,
+        "turnover_daily": 0.04599741777688424,
+        "turnover_annual_x": 11.59134927977483,
+        "cost_drag": 0.015848968636533955,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.24385557364833588,
+            "max_drawdown": -0.31291133207422006,
+            "turnover_daily": 0.04044240738180472,
+            "sharpe": -1.307813403530536
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.23417642504683622,
+            "max_drawdown": -0.3219732869880224,
+            "turnover_daily": 0.03987093356555665,
+            "sharpe": -0.9689328358886218
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "k_mom20": {
+      "ls": {
+        "ann_return": -0.1065926188005707,
+        "ann_vol": 0.0987327537910318,
+        "sharpe": -1.0919643142953306,
+        "max_drawdown": -0.2669239342478096,
+        "win_rate": 0.17269076305220885,
+        "turnover_daily": 0.028512287117467353,
+        "turnover_annual_x": 7.1850963536017725,
+        "cost_drag": 0.011918060730932267,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.1930337766134338,
+            "max_drawdown": -0.22598674578617828,
+            "turnover_daily": 0.023748188405774653,
+            "sharpe": -2.202441572022371
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.04001143138086294,
+            "max_drawdown": -0.11577228090781955,
+            "turnover_daily": 0.02294715181898244,
+            "sharpe": -0.3434507945640858
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.3082929902600787,
+        "ann_vol": 0.2527068910916591,
+        "sharpe": -1.3292980773933492,
+        "max_drawdown": -0.5805851801676851,
+        "win_rate": 0.15863453815261044,
+        "turnover_daily": 0.04548209540170533,
+        "turnover_annual_x": 11.461488041229742,
+        "cost_drag": 0.014133466988821342,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.3963667616796378,
+            "max_drawdown": -0.4355247347612131,
+            "turnover_daily": 0.03942144695777199,
+            "sharpe": -2.468290405004472
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.22697111963088212,
+            "max_drawdown": -0.3092192624099417,
+            "turnover_daily": 0.0400621678537552,
+            "sharpe": -0.7114007324204968
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2412
+      }
+    },
+    "k_rev5": {
+      "ls": {
+        "ann_return": -0.04817824382183311,
+        "ann_vol": 0.09946911561030726,
+        "sharpe": -0.4466397402901836,
+        "max_drawdown": -0.26550353652446956,
+        "win_rate": 0.17670682730923695,
+        "turnover_daily": 0.02838468072543325,
+        "turnover_annual_x": 7.152939542809179,
+        "cost_drag": 0.01276612917084996,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.1662913458336006,
+            "max_drawdown": -0.20424711725332645,
+            "turnover_daily": 0.02146474144525102,
+            "sharpe": -1.8591079046961823
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.08952270797509598,
+            "max_drawdown": -0.11249143789005212,
+            "turnover_daily": 0.02448813933071613,
+            "sharpe": 0.8652981810677276
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.3211694713932379,
+        "ann_vol": 0.2522868608555821,
+        "sharpe": -1.4065994641640465,
+        "max_drawdown": -0.5911289665963271,
+        "win_rate": 0.1646586345381526,
+        "turnover_daily": 0.045685199825440344,
+        "turnover_annual_x": 11.512670356010966,
+        "cost_drag": 0.013925649873544943,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.3448367278155059,
+            "max_drawdown": -0.3868365264327813,
+            "turnover_daily": 0.04004182138254297,
+            "sharpe": -1.859661649381968
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.2832824037476034,
+            "max_drawdown": -0.3588416839270191,
+            "turnover_daily": 0.03992634419751786,
+            "sharpe": -1.0264630433779225
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2413
+      }
+    },
+    "k_vol20": {
+      "ls": {
+        "ann_return": 0.03208645739954008,
+        "ann_vol": 0.09221561066326017,
+        "sharpe": 0.38842956594400035,
+        "max_drawdown": -0.1055840230134577,
+        "win_rate": 0.18674698795180722,
+        "turnover_daily": 0.030614719752516787,
+        "turnover_annual_x": 7.71490937763423,
+        "cost_drag": 0.015255671816768901,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.054774432712790144,
+            "max_drawdown": -0.1055840230134577,
+            "turnover_daily": 0.02538615849415772,
+            "sharpe": -0.6100625948820007
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.12454631218802992,
+            "max_drawdown": -0.07844213188972693,
+            "turnover_daily": 0.025541364870935945,
+            "sharpe": 1.21498045501283
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.26171826420447475,
+        "ann_vol": 0.21051743199310494,
+        "sharpe": -1.3344329587829484,
+        "max_drawdown": -0.5224342138951937,
+        "win_rate": 0.1646586345381526,
+        "turnover_daily": 0.045897934084375584,
+        "turnover_annual_x": 11.566279389262647,
+        "cost_drag": 0.01530223515304574,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.2980986618625243,
+            "max_drawdown": -0.3525266344440675,
+            "turnover_daily": 0.04033335667158964,
+            "sharpe": -1.8493913232968895
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.24036246435955821,
+            "max_drawdown": -0.32049946460560175,
+            "turnover_daily": 0.03988756854557675,
+            "sharpe": -1.018250010874883
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "TextOnly": {
+      "ls": {
+        "ann_return": -0.007122006504344802,
+        "ann_vol": 0.08496195445563431,
+        "sharpe": -0.041596991131973605,
+        "max_drawdown": -0.12211032905780916,
+        "win_rate": 0.19076305220883535,
+        "turnover_daily": 0.029313390224076998,
+        "turnover_annual_x": 7.386974336467404,
+        "cost_drag": 0.014185186242536951,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.09568866790867525,
+            "max_drawdown": -0.06896375000797628,
+            "turnover_daily": 0.02269455388253835,
+            "sharpe": 1.0868000487465292
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.10596231948527779,
+            "max_drawdown": -0.11462955663864649,
+            "turnover_daily": 0.02554068186238975,
+            "sharpe": -1.2756195944682454
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.2800685908193592,
+        "ann_vol": 0.2321998484886552,
+        "sharpe": -1.2968547354587283,
+        "max_drawdown": -0.5379121329406287,
+        "win_rate": 0.16265060240963855,
+        "turnover_daily": 0.04606274063615058,
+        "turnover_annual_x": 11.607810640309946,
+        "cost_drag": 0.014927275123145178,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.2839176703561288,
+            "max_drawdown": -0.3326167845877972,
+            "turnover_daily": 0.04043760099826643,
+            "sharpe": -1.560628023251994
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.2755282438595116,
+            "max_drawdown": -0.345505870692037,
+            "turnover_daily": 0.0400787182643487,
+            "sharpe": -1.0867637255506006
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "TechOnly": {
+      "ls": {
+        "ann_return": -0.020867349239092947,
+        "ann_vol": 0.0905319812092077,
+        "sharpe": -0.18783905998371356,
+        "max_drawdown": -0.20817133473373506,
+        "win_rate": 0.178714859437751,
+        "turnover_daily": 0.028766013565008602,
+        "turnover_annual_x": 7.249035418382168,
+        "cost_drag": 0.013455512339832998,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.1735494847018788,
+            "max_drawdown": -0.20817133473373506,
+            "turnover_daily": 0.021622474473538503,
+            "sharpe": -2.0430933726548126
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.15837138717065202,
+            "max_drawdown": -0.07844213188972704,
+            "turnover_daily": 0.025489766505879717,
+            "sharpe": 1.6431475261036137
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.2894721890087617,
+        "ann_vol": 0.22339790809999902,
+        "sharpe": -1.415815578989443,
+        "max_drawdown": -0.5463705409369741,
+        "win_rate": 0.15863453815261044,
+        "turnover_daily": 0.04563419103211165,
+        "turnover_annual_x": 11.499816140092136,
+        "cost_drag": 0.014639760474193131,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.3277342261092592,
+            "max_drawdown": -0.37047024481843316,
+            "turnover_daily": 0.03976103944422613,
+            "sharpe": -2.0248502684385734
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.24317630175940808,
+            "max_drawdown": -0.32227735759306575,
+            "turnover_daily": 0.03991886914671962,
+            "sharpe": -0.9371913373605589
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2414
+      }
+    },
+    "Representation": {
+      "ls": {
+        "ann_return": 0.033933058079601786,
+        "ann_vol": 0.08224008032622793,
+        "sharpe": 0.44677444160251845,
+        "max_drawdown": -0.11884244637119945,
+        "win_rate": 0.178714859437751,
+        "turnover_daily": 0.029888986836442463,
+        "turnover_annual_x": 7.532024682783501,
+        "cost_drag": 0.014979664797523773,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.00046036065066190623,
+            "max_drawdown": -0.0521368939737934,
+            "turnover_daily": 0.02406164142073094,
+            "sharpe": 0.04275673867609102
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.09026294390261769,
+            "max_drawdown": -0.09094987710099689,
+            "turnover_daily": 0.02557058318147054,
+            "sharpe": 0.9861734869244968
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.2694277868886892,
+        "ann_vol": 0.2345644258456261,
+        "sharpe": -1.2189189033956132,
+        "max_drawdown": -0.5226428774305188,
+        "win_rate": 0.1606425702811245,
+        "turnover_daily": 0.04596752560252196,
+        "turnover_annual_x": 11.583816451835533,
+        "cost_drag": 0.015131700466068043,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.2952610807024504,
+            "max_drawdown": -0.3366570774487423,
+            "turnover_daily": 0.04044284370618968,
+            "sharpe": -1.6341074466809908
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.23869581614725732,
+            "max_drawdown": -0.3260962355800374,
+            "turnover_daily": 0.03992838622038342,
+            "sharpe": -0.875602699495806
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "Summation": {
+      "ls": {
+        "ann_return": 0.04130234184092507,
+        "ann_vol": 0.08255396260348025,
+        "sharpe": 0.5314357353736628,
+        "max_drawdown": -0.10588236362033632,
+        "win_rate": 0.18473895582329317,
+        "turnover_daily": 0.02962192052183261,
+        "turnover_annual_x": 7.464723971501818,
+        "cost_drag": 0.01495873827889338,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": 0.01601424807629437,
+            "max_drawdown": -0.0521368939737934,
+            "turnover_daily": 0.02362989014499255,
+            "sharpe": 0.2511896346925609
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.08590982373537259,
+            "max_drawdown": -0.09094987710099678,
+            "turnover_daily": 0.02544907701443308,
+            "sharpe": 0.9362689928956767
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.2708503737336688,
+        "ann_vol": 0.23447799560711216,
+        "sharpe": -1.2277293192750403,
+        "max_drawdown": -0.5241438770480591,
+        "win_rate": 0.1606425702811245,
+        "turnover_daily": 0.04598098062884116,
+        "turnover_annual_x": 11.58720711846797,
+        "cost_drag": 0.015106952388525552,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.2914988380220671,
+            "max_drawdown": -0.3326167845877972,
+            "turnover_daily": 0.04043607252616829,
+            "sharpe": -1.6093394674965174
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.2445503061896509,
+            "max_drawdown": -0.32963336012272726,
+            "turnover_daily": 0.03994688250704445,
+            "sharpe": -0.9031345795781857
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2415
+      }
+    },
+    "Attentive": {
+      "ls": {
+        "ann_return": -0.08466810467343533,
+        "ann_vol": 0.08849779184364306,
+        "sharpe": -0.9552611674535724,
+        "max_drawdown": -0.23325200985045924,
+        "win_rate": 0.17269076305220885,
+        "turnover_daily": 0.030003259661447245,
+        "turnover_annual_x": 7.560821434684706,
+        "cost_drag": 0.01306940141810331,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.16940883169139154,
+            "max_drawdown": -0.2018074994079665,
+            "turnover_daily": 0.022603769496636394,
+            "sharpe": -2.0546869330530506
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": 0.0077663766423632374,
+            "max_drawdown": -0.08817442318721269,
+            "turnover_daily": 0.02707780634742836,
+            "sharpe": 0.13008884217495845
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 9791
+      },
+      "lo": {
+        "ann_return": -0.32138609357087045,
+        "ann_vol": 0.23488514653795248,
+        "sharpe": -1.5303345320612796,
+        "max_drawdown": -0.5921853189766371,
+        "win_rate": 0.15863453815261044,
+        "turnover_daily": 0.045532501266721,
+        "turnover_annual_x": 11.474190319213692,
+        "cost_drag": 0.013912968952025095,
+        "n_days": 498,
+        "oos_summary": {
+          "S1": {
+            "period": "2023-02-13~2024-01-31",
+            "n_days": 239,
+            "ann_return": -0.39864520880502907,
+            "max_drawdown": -0.4355247347612131,
+            "turnover_daily": 0.039423474909629386,
+            "sharpe": -2.5070171550823903
+          },
+          "S2": {
+            "period": "2024-02-01~2024-02-01",
+            "n_days": 1,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          },
+          "S3": {
+            "period": "2024-02-02~2025-01-23",
+            "n_days": 234,
+            "ann_return": -0.24477346193254357,
+            "max_drawdown": -0.32063027927816923,
+            "turnover_daily": 0.03998488465095433,
+            "sharpe": -0.8832976073404967
+          },
+          "S4": {
+            "period": "2025-01-24~2025-01-27",
+            "n_days": 2,
+            "ann_return": null,
+            "max_drawdown": null,
+            "turnover_daily": null,
+            "sharpe": null
+          }
+        },
+        "n_positions": 229,
+        "trades": 2413
+      }
+    }
+  },
+  "data_gaps": []
+}
