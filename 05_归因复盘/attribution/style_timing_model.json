@@ -1,0 +1,28 @@
+{
+  "n_events": 464,
+  "n_buckets": 41,
+  "n_parameters": 44,
+  "r2_overall": 0.2889746524639737,
+  "r2_timing_only": 0.2802301708507072,
+  "r2_within_bucket_style": 0.01214899716427642,
+  "incremental_r2_style_given_timing": 0.008744481613266464,
+  "max_identity_error": 5.551115123125783e-17,
+  "cluster": "entry_date",
+  "n_clusters": 41,
+  "df_resid": 40,
+  "annualization_factor": 31.32897489539749,
+  "industry_attribution": "DATA_GAP: no sector/industry mapping; selection residual retains industry effects",
+  "benchmark": "internal equal-weight event-universe bucket fixed effect; no external benchmark",
+  "style_variables": {
+    "mom20": "Momentum (T-1 20d)",
+    "rev5": "Reversal (T-1 5d)",
+    "vol20": "Volatility (T-1 20d)"
+  },
+  "size_proxy": {
+    "definition": "Size/liquidity proxy (T-1 log close*volume)",
+    "missing_events": 1,
+    "status": "DATA_GAP: excluded from style model; no imputation"
+  },
+  "max_attribution_error": 1.1102230246251565e-16,
+  "max_net_reconcile_error": 5.551115123125783e-17
+}

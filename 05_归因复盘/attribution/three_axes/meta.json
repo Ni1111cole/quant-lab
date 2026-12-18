@@ -1,0 +1,39 @@
+{
+  "scope": "OOS events entry_date>=2024-01-01; realized facts only",
+  "af": 31.32897489539749,
+  "n_events": 464,
+  "n_buckets": 41,
+  "model_3style": {
+    "n_events": 464,
+    "n_buckets": 41,
+    "r2_overall": 0.2889746524639737,
+    "r2_timing_only": 0.2802301708507072,
+    "incremental_r2_style": 0.008744481613266464,
+    "identity_error": 5.551115123125783e-17,
+    "af": 31.32897489539749
+  },
+  "model_4style": {
+    "n_events": 463,
+    "n_buckets": 41,
+    "r2_overall": 0.3002589826339367,
+    "r2_timing_only": 0.2801580280735597,
+    "incremental_r2_style": 0.02010095456037697,
+    "identity_error": 5.551115123125783e-17,
+    "af": 31.32897489539749
+  },
+  "industry_map": {
+    "source": "akshare stock_industry_clf_hist_sw (Shenwan Hongyuan official classification history)",
+    "code_name_table": "bigquant cn_stock_industry sw2021 level1/2/3 code-name table",
+    "standard": "Shenwan 2021, level-1 (31) and level-3 (143) granularities",
+    "pit_method": "for each (code, entry_date) take latest industry_code with start_date<=entry_date; official history table",
+    "coverage": "229/229 OOS codes, 464/464 events mapped (100%)",
+    "forward_look_bias": "MITIGATED: uses effective-date classification; 149/464 records have update_time after entry_date (official later revisions) - residual revision risk disclosed, not silent",
+    "unmapped_handling": "none needed; no imputation"
+  },
+  "valuation_style": "DATA_GAP: no historical PB/BP field; current snapshot PB would be forward-looking, not used",
+  "size_proxy": "log(T-1 close*volume); 1 event (000972@2025-01-27) has NaN volume for 10 sessions -> DATA_GAP, excluded from 4-style model, no imputation",
+  "brinson": "DATA_GAP: strict Brinson not identifiable - 1 stock per sector-bucket makes within-sector selection identically zero; L1 short positions (w_port=-w_bench) confound allocation with directional exposure. Replaced by industry concentration diagnostic, layered by universe size.",
+  "timing": "entry_timing=entry-bucket FE common return (all layers); position_timing=mean_t[(gross_t-mean)*market_ret_t]*af computed on L2 ONLY (bucket_risk_audit has no L1 exposure series); n=10 buckets, exploratory not conclusive",
+  "identity_error_3style": 5.551115123125783e-17,
+  "identity_error_4style": 5.551115123125783e-17
+}
