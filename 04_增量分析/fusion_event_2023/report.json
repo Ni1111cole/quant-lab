@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "label_file": "data_full_五因子标注.csv",
+    "trade_file": "event_full_stocks_2023.csv",
+    "label_cols": [
+      "row_id",
+      "stock_code",
+      "ann_date",
+      "publish_time",
+      "signal_available_time",
+      "direction",
+      "strength",
+      "Surprise_Score",
+      "Purity_Score",
+      "Tail_Risk_Flag",
+      "data_source"
+    ],
+    "trade_cols": [
+      "date",
+      "open",
+      "close",
+      "volume",
+      "ticker"
+    ],
+    "hold_days": 20,
+    "fusion_weights": {
+      "W_SUR": 0.5,
+      "W_PUR": 0.5,
+      "W_TAIL": 0.5,
+      "dir_score": {
+        "positive": 1.0,
+        "neutral": 0.0,
+        "negative": -1.0
+      },
+      "str_weight": {
+        "strong": 1.0,
+        "medium": 0.6,
+        "weak": 0.3
+      }
+    },
+    "entry_rule": "正文用signal_available_time当日open; 结构化用ann_date后首个交易日open",
+    "fwd_rule": "close[entry+hold]/open[entry]-1",
+    "generated": "2026-11-27 10:28:53"
+  },
+  "data": {
+    "label_rows": 2962,
+    "label_stocks": 2901,
+    "trade_rows": 183744,
+    "trade_stocks": 761,
+    "trade_days": 242,
+    "matched_events": 805,
+    "valid_events": 797,
+    "entry_dates": 48,
+    "mom20_available": 788,
+    "event_date_top": {
+      "2024-01-31": 481,
+      "2024-02-01": 166,
+      "2024-02-28": 12,
+      "2024-02-27": 12,
+      "2024-01-30": 9
+    }
+  },
+  "fusion": {
+    "ic": {
+      "pooled_ic": 0.0405560061472576,
+      "pooled_rankic": 0.031395930882415615,
+      "n_events": 797,
+      "daily_ic_mean": 0.03457117912447886,
+      "daily_ic_ir": 0.09066503398759046,
+      "daily_rankic_mean": 0.10060110308477895,
+      "daily_rankic_ir": 0.25486091508917474,
+      "n_valid_days": 12
+    },
+    "group": {
+      "group_mean": [
+        0.006528033620107323,
+        -0.010287979153415937,
+        -0.003358024292878282,
+        0.002604864942736797,
+        0.02355642124606382
+      ],
+      "group_count": [
+        193,
+        129,
+        164,
+        175,
+        136
+      ],
+      "top_minus_bottom": 0.017028387625956497,
+      "t_stat_approx": 1.3825017706859644,
+      "n_events": 797
+    },
+    "ls_mean_daily": 0.01715242246493309
+  },
+  "momentum20": {
+    "ic": {
+      "pooled_ic": -0.11296702212181546,
+      "pooled_rankic": -0.07944783245076474,
+      "n_events": 788,
+      "daily_ic_mean": -0.19464471632785563,
+      "daily_ic_ir": -0.6361345622686806,
+      "daily_rankic_mean": -0.16738221913794393,
+      "daily_rankic_ir": -0.5334931701510234,
+      "n_valid_days": 12
+    },
+    "group": {
+      "group_mean": [
+        0.036812648419728915,
+        0.006879247057573406,
+        -0.01080559433008044,
+        -0.018600078695174785,
+        0.01065170439072871
+      ],
+      "group_count": [
+        158,
+        157,
+        158,
+        157,
+        158
+      ],
+      "top_minus_bottom": -0.026160944029000203,
+      "t_stat_approx": -2.1194776207938815,
+      "n_events": 788
+    },
+    "ls_mean_daily": -0.127483641794861
+  },
+  "robustness_exclude_top_date": {
+    "excluded_date": "2024-01-31",
+    "excluded_n": 481,
+    "remaining_n": 316,
+    "fusion": {
+      "ic": {
+        "pooled_ic": 0.03088198247313365,
+        "pooled_rankic": 0.028087314650195334,
+        "n_events": 316,
+        "daily_ic_mean": 0.034938807941015115,
+        "daily_ic_ir": 0.08736546633153833,
+        "daily_rankic_mean": 0.10816642451203129,
+        "daily_rankic_ir": 0.2618520134750893,
+        "n_valid_days": 11
+      },
+      "group": {
+        "group_mean": [
+          0.020516409284937524,
+          -0.0045688597848620865,
+          0.02613415877735732,
+          0.01693586207899475,
+          0.04317719086301528
+        ],
+        "group_count": [
+          103,
+          32,
+          78,
+          43,
+          60
+        ],
+        "top_minus_bottom": 0.022660781578077757,
+        "t_stat_approx": 1.2125268777206268,
+        "n_events": 316
+      }
+    },
+    "momentum20": {
+      "ic": {
+        "pooled_ic": -0.2894169515677338,
+        "pooled_rankic": -0.2510050331233507,
+        "n_events": 307,
+        "daily_ic_mean": -0.2133690101474718,
+        "daily_ic_ir": -0.6803390225515705,
+        "daily_rankic_mean": -0.17945059749196257,
+        "daily_rankic_ir": -0.5502476197025272,
+        "n_valid_days": 11
+      },
+      "group": {
+        "group_mean": [
+          0.08659317268141414,
+          0.038664303559036356,
+          0.03055151150873376,
+          0.0022332496946568512,
+          -0.024072607793816772
+        ],
+        "group_count": [
+          62,
+          61,
+          61,
+          61,
+          62
+        ],
+        "top_minus_bottom": -0.11066578047523092,
+        "t_stat_approx": -5.316170016182333,
+        "n_events": 307
+      }
+    }
+  },
+  "plots": {
+    "group": "reports/fusion_event_2023/01_分组收益对比.png",
+    "cum": "reports/fusion_event_2023/02_多空累计收益.png",
+    "ic": "reports/fusion_event_2023/03_逐日IC.png",
+    "ic_summary": "reports/fusion_event_2023/04_IC汇总对比.png"
+  }
+}

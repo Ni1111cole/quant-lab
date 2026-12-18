@@ -1,0 +1,16 @@
+{
+  "question": "文本因子有没有增量、多大",
+  "primary_signal": "t_surprise",
+  "primary_benchmark": "MomRevVol",
+  "gross_annual": 0.11857239356555871,
+  "net_annual": 0.10302663496457032,
+  "orthogonal_alpha_annual": 0.04954689045810623,
+  "orthogonal_t": 1.2840351601297626,
+  "orthogonal_r2": 0.6495322374353654,
+  "fraction_explained_by_tech": 0.5190865888695206,
+  "verdict": "有名义增量约5%/年但t<2不显著，标【待验证】",
+  "sources": [
+    "reports/factor_orthogonality/report.json",
+    "reports/factor_backtest/report.json"
+  ]
+}
