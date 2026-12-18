@@ -1,0 +1,20 @@
+# 版本锁定于 2026-12-16，取自受管 venv 实际安装版本（非 >=，非估算）
+# Python: 3.13.12  |  venv: /Users/wangjing/.workbuddy/binaries/python/envs/default
+# 安装: <venv>/bin/pip install -r requirements.txt
+# 扫描依据: scripts/core/*.py 的全部 import + 编排入口的 PyYAML
+
+pandas==3.1.0
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+akshare==1.19.1
+requests==2.34.2
+openpyxl==3.1.5
+PyYAML==6.0.3
+pyarrow==26.0.0
+baostock==0.9.4
+
+# 说明：
+# - py_mini_racer 由 akshare 自动带入，不作为本项目直接依赖锁定。
+# - statsmodels 未安装；归因脚本 self-contained OLS/HAC 实现，不依赖该包。
+# - tushare / yfinance 未安装；TUSHARE_TOKEN 未配置，A股走 akshare 回退，美股路径未启用。

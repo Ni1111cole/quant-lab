@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>增量在哪，什么条件下失效 — 量化研究复盘演示</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --paper:#ffffff; --ink:#16202c; --muted:#5c6b7a;
+    --line:#dce3ea; --accent:#1f4e79; --accent-soft:#e8f0f8;
+    --up:#c0392b;      /* 中国口径：涨/正收益 红 */
+    --down:#148045;    /* 中国口径：跌/负收益 绿 */
+    --warn:#b26a00; --warn-soft:#fff4e2;
+    --gap:#8a3fa0; --gap-soft:#f6ecf9;
+    --shadow:0 10px 30px rgba(22,32,44,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.55; overflow:hidden;
+  }
+  #deck{position:relative;width:100vw;height:100vh}
+  .slide{
+    position:absolute; inset:0;
+    display:none; flex-direction:column;
+    padding:44px 64px 58px;
+    background:var(--paper);
+  }
+  .slide.active{display:flex}
+  .slide::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg,var(--accent) 0 66%,var(--warn) 66% 84%,var(--gap) 84% 100%);
+  }
+  h1{font-size:40px;line-height:1.25;margin:0 0 10px;letter-spacing:-.5px}
+  h2{font-size:30px;line-height:1.28;margin:0 0 4px}
+  h3{font-size:18px;margin:18px 0 8px;color:var(--accent)}
+  p{margin:8px 0}
+  .kicker{font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:700}
+  .sub{color:var(--muted);font-size:16px;margin:2px 0 18px}
+  .body{flex:1;min-height:0;overflow:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:var(--accent-soft); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px;
+  }
+  .card .num{font-size:30px;font-weight:800;line-height:1.1}
+  .card .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;
+    padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:middle;
+  }
+  .t-fact{background:#e6f0fa;color:var(--accent)}
+  .t-judge{background:#fff4e2;color:var(--warn)}
+  .t-gap{background:var(--gap-soft);color:var(--gap)}
+  .t-verify{background:#f0eef6;color:#6b4fa0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f4f8;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:9px;border-radius:5px;background:#e9eef3;position:relative;overflow:hidden;min-width:80px}
+  .bar i{position:absolute;top:0;bottom:0;left:0;display:block;border-radius:5px}
+  .bar i.p{background:var(--up)} .bar i.n{background:var(--down)}
+  .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#9aa8b5;left:50%}
+  .verdict{
+    border-left:5px solid var(--warn);background:var(--warn-soft);
+    padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px;font-size:16px;font-weight:600;
+  }
+  .good{border-left-color:var(--down);background:#eef8f1}
+  .gapbox{border-left-color:var(--gap);background:var(--gap-soft)}
+  .foot{
+    font-size:12px;color:var(--muted);border-top:1px solid var(--line);
+    padding-top:10px;margin-top:auto;display:flex;justify-content:space-between;gap:20px;
+  }
+  .foot b{color:var(--ink)}
+  ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+  .big{font-size:22px;font-weight:700}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .pill{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:20px;font-size:12px;margin:3px 5px 3px 0;background:#fff}
+  .cover{justify-content:center;align-items:flex-start}
+  .cover h1{font-size:52px;max-width:900px}
+  .cover .line{width:70px;height:4px;background:var(--accent);margin:22px 0}
+  .cover .lead{font-size:21px;max-width:860px;color:#334455}
+  .nav{
+    position:fixed;bottom:14px;right:20px;display:flex;gap:8px;z-index:50;
+  }
+  .nav button{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    width:38px;height:34px;border-radius:7px;cursor:pointer;font-size:15px;box-shadow:var(--shadow);
+  }
+  .nav button:disabled{opacity:.35;cursor:default}
+  .counter{position:fixed;bottom:20px;left:24px;font-size:13px;color:var(--muted);z-index:50}
+  .progress{position:fixed;top:0;left:0;height:5px;background:var(--accent);z-index:60;transition:width .25s}
+  .hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;color:#98a5b2;z-index:50}
+  @media print{
+    body{overflow:visible;background:#fff}
+    #deck{height:auto}
+    .slide{position:relative;display:flex!important;page-break-after:always;height:100vh;border-bottom:1px solid #ccc}
+    .nav,.counter,.hint,.progress{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div id="deck">
+
+<!-- 1 封面 -->
+<section class="slide cover active">
+  <div class="kicker">量化研究复盘演示 · 2026-12-17</div>
+  <h1>增量在哪，<br>什么条件下失效</h1>
+  <div class="line"></div>
+  <div class="lead">8 个因子 × 2 层组合 = 16 个组合。结论先行：<b>没有已证明的增量</b>。账面收益来自入场时点与已知风格暴露，不是选股能力。</div>
+  <div class="verdict"><span class="tag t-judge">裁决</span>全部 8 因子维持 <b>REJECT</b>。本演示不含加仓/减仓建议；仓位调整走模块 D 风控流程。</div>
+  <div class="foot"><span>阅读顺序：<b>先看口径与术语表（第 2–3 页）</b>，再看结论</span><span>← → 翻页</span></div>
+</section>
+
+<!-- 2 口径卡 -->
+<section class="slide">
+  <div class="kicker">口径与术语表 · 1/2</div>
+  <h2>口径卡：读任何数字前先读这张</h2>
+  <div class="sub">所有名词在第 3 页就地定义。同一缩写跨报告口径有变会显式说明。</div>
+  <div class="body">
+  <table>
+    <tr><th style="width:150px">项</th><th>值</th></tr>
+    <tr><td>样本</td><td>OOS 主切分 2024-01-01；<b>464 事件 / 41 桶 / 2 段</b>（2024、2025）</td></tr>
+    <tr><td>段数门禁</td><td><span class="tag t-gap">DATA_GAP</span>F9.1 要求 ≥3 段，实际 2 段 → 全部结果<span class="tag t-verify">【待验证】</span></td></tr>
+    <tr><td>另一套切分</td><td>全量回测脚本用 walk-forward 首 OOS 2023-02-13，与主切分不同；跨报告引用必须写明是哪套</td></tr>
+    <tr><td>方向</td><td>由 OOS 前训练期（2023）IC 决定，无未来函数；信号只用 T-1 收盘及以前（F10）</td></tr>
+    <tr><td>复权 / 数据源</td><td>后复权；新浪源 <span class="mono">stock_zh_a_daily(adjust="hfq")</span>，东财被拦截、腾讯复权有缺陷禁用</td></tr>
+    <tr><td>成本 F8</td><td>佣金万 2.5 双边、最低 ¥5/笔；印花税卖出万 5；过户费万 0.1；滑点 0.1% 双边</td></tr>
+    <tr><td>权重 / 年化</td><td>L1 研究组合；L2 风控约束（前 10 只 / 单票 20% / gross≤1 / 目标波动 15%）；af = 桶数 / 跨度年数，rf=0</td></tr>
+    <tr><td>基准</td><td>正交检验基准 = <b>MomRevVol</b>（动量/反转/波动三技术因子）；另有 TechOnly、AllTech4 对照</td></tr>
+    <tr><td>裁决优先级</td><td>P0 风控否决 &gt; P1 数据缺口 &gt; P2 收益结论</td></tr>
+  </table>
+  </div>
+  <div class="foot"><span><b>为什么选这套口径</b>：主切分是事件级归因的共同输入；walk-forward 是回测口径，两者不可混用</span><span>来源：configs/base.yaml · README 第 0 节</span></div>
+</section>
+
+<!-- 3 术语表 -->
+<section class="slide">
+  <div class="kicker">口径与术语表 · 2/2</div>
+  <h2>术语表：每个缩写就地定义，不用追问</h2>
+  <div class="sub">格式：输入 → 算法 → 输出；局限。</div>
+  <div class="body">
+  <table style="font-size:13px">
+    <tr><th style="width:170px">名词</th><th>定义</th></tr>
+    <tr><td><b>OOS</b></td><td>Out-of-Sample 样本外。未参与定方向的事件 → 评估收益。局限：仅 2 段，不满足 ≥3 段门禁。</td></tr>
+    <tr><td><b>IC / RankIC / ICIR</b></td><td>因子值与未来收益的相关 / 秩相关 / IC均值÷标准差。门槛 |IC|≥0.03、|ICIR|≥0.5。过门槛也不等于可交易。</td></tr>
+    <tr><td><b>HAC</b></td><td>Newey-West 稳健标准误。桶级贡献序列 → 调整后 t/p。局限：41 桶，检验功效低。</td></tr>
+    <tr><td><b>F8 / F9.1 / F10 / F13</b></td><td>公式编号：F8 交易成本；F9.1 样本外≥3段；F10 信号取 T-1 收盘；F13 事前波动缩放与持仓约束。</td></tr>
+    <tr><td><b>L1 / L2</b></td><td>L1 = 无约束研究组合（平均 gross 仅 0.63–0.71）；L2 = F13 约束后组合（平均绝对净暴露 0.19–0.24，<b>不是市场中性</b>）。</td></tr>
+    <tr><td><b>Timing / Selection / Style</b></td><td><span class="mono">fwd_ret ~ 入场桶固定效应 + T-1 风格变量</span>。timing=桶共同收益（押对时点）；style=动量/反转/波动/规模代理；selection=残差（同桶内选对个股）。</td></tr>
+    <tr><td><b>Ability / Dividend</b></td><td>ability = selection 残差；dividend = timing + style。恒等式 ability + dividend = 毛收益，毛收益 − 成本 = 净收益，误差 5.55e-17。<b>ability 必须 HAC 显著才可称能力。</b></td></tr>
+    <tr><td><b>正交 alpha</b></td><td>目标因子时序对基准因子回归后的截距 → 年化 alpha / t / R²。局限：只剥离基准已含风格，不代表真 alpha。</td></tr>
+    <tr><td><b>MomRevVol / TechOnly / TextOnly</b></td><td>基准组合：MomRevVol = mom20+rev5+vol20 三技术因子；TechOnly = 仅 3 维量价岭回归；TextOnly = 仅 4 维文本岭回归。</td></tr>
+    <tr><td><b>Representation / Summation / Attentive</b></td><td>三种文本×量价融合：拼接后单一岭回归（7 参数）/ 两侧独立岭回归各乘 0.5（7 参数）/ softmax 自适应权重+sigmoid 门控（10 参数）。</td></tr>
+    <tr><td><b>t_surprise</b></td><td>业绩预告超预期文本信号（方向翻转口径）。</td></tr>
+    <tr><td><b>Smart Beta</b></td><td>用公开规则把因子敞口打包成可复制组合，赚系统性风险溢价而非 alpha。"披着马甲" = 扣掉已知风格后残差不显著却自称 alpha。</td></tr>
+    <tr><td><b>Brinson / PIT / DATA_GAP / REJECT / BL-DEFAULT-001</b></td><td>Brinson=行业配置+行业内选股+交互的会计分解；PIT=取 start_date≤entry_date 的申万行业码；DATA_GAP=缺失标记禁估算；REJECT=风控一票否决；BL-DEFAULT-001=实盘基线（待用户确认）。</td></tr>
+  </table>
+  </div>
+  <div class="foot"><span>自查：没看过代码的人能否不求人读懂每个名词？</span><span>来源：README 第 1 节 · reports/review/</span></div>
+</section>
+
+<!-- 4 问题定义 -->
+<section class="slide">
+  <div class="kicker">问题定义</div>
+  <h2>什么叫"增量"？三种口径，同一个问题</h2>
+  <div class="sub">不先定义"增量"就谈增量，等于没谈。下面三种口径互相印证。</div>
+  <div class="body">
+  <div class="grid3">
+    <div class="card">
+      <h3 style="margin-top:0">口径 A · 正交 alpha</h3>
+      <p><b>输入</b>：文本因子时序 + 技术因子基准</p>
+      <p><b>算法</b>：时序回归取截距</p>
+      <p><b>输出</b>：年化 alpha、t 值、R²</p>
+      <p><b>判据</b>：|t| &gt; 2 且分年稳定</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">口径 B · 选股残差</h3>
+      <p><b>输入</b>：事件级 fwd_ret + 入场桶固定效应</p>
+      <p><b>算法</b>：剥掉 timing/style 取残差</p>
+      <p><b>输出</b>：ability_ann + HAC p</p>
+      <p><b>判据</b>：HAC p &lt; 0.05</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">口径 C · 融合增益</h3>
+      <p><b>输入</b>：文本 4 维 + 量价 3 维</p>
+      <p><b>算法</b>：三种融合 vs 单侧</p>
+      <p><b>输出</b>：样本外 RankIC / IC</p>
+      <p><b>判据</b>：融合 &gt; 单侧且为正</p>
+    </div>
+  </div>
+  <div class="verdict"><span class="tag t-judge">事实</span>三种口径分别在第 5、6、7 页给出。<span class="tag t-judge">判断</span>如果三种口径都指向"不可证明"，才能下"无增量"的结论——不能只挑一个好看的口径。</div>
+  </div>
+  <div class="foot"><span>口径先钉死再计算；改口径要留痕</span><span>来源：reports/factor_orthogonality/ · reports/review/ · reports/threeway_fusion/</span></div>
+</section>
+
+<!-- 5 增量 A -->
+<section class="slide">
+  <div class="kicker">增量在哪 · 口径 A</div>
+  <h2>正交 alpha：点估计为正，统计上不可区分于零</h2>
+  <div class="sub">年化 alpha（红=正 / 绿=负），对照基准见第 3 页。t 值全部 |t| &lt; 2 → 不显著。</div>
+  <div class="body">
+  <table>
+    <tr><th>目标 ÷ 基准</th><th class="n">年化 alpha</th><th style="width:230px">相对标尺（±10%）</th><th class="n">t 值</th><th class="n">R²</th></tr>
+    <tr><td>t_surprise ÷ TechOnly</td><td class="n up">+10.12%</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:50%"></i></div></td><td class="n">1.56</td><td class="n">0.0032</td></tr>
+    <tr><td>t_surprise ÷ <b>MomRevVol</b></td><td class="n up">+4.95%</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:24.8%"></i></div></td><td class="n">1.28</td><td class="n">0.6495</td></tr>
+    <tr><td>Summation ÷ TechOnly</td><td class="n up">+4.50%</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:22.5%"></i></div></td><td class="n">0.77</td><td class="n">0.0057</td></tr>
+    <tr><td>Representation ÷ TechOnly</td><td class="n up">+3.83%</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:19.1%"></i></div></td><td class="n">0.66</td><td class="n">0.0099</td></tr>
+    <tr><td>TextOnly ÷ MomRevVol</td><td class="n down">−3.94%</td><td><div class="bar"><span class="zero"></span><i class="n" style="left:30.3%;width:19.7%"></i></div></td><td class="n">−0.81</td><td class="n">0.3531</td></tr>
+    <tr><td>Attentive ÷ TechOnly</td><td class="n down">−7.98%</td><td><div class="bar"><span class="zero"></span><i class="n" style="left:10.1%;width:39.9%"></i></div></td><td class="n">−1.32</td><td class="n">0.0827</td></tr>
+  </table>
+  <div class="verdict"><span class="tag t-fact">事实</span>MomRevVol 解释了 t_surprise 的 65% 波动（R²=0.6495），剩余截距 +4.95% 但 t=1.28。<span class="tag t-judge">判断</span>这是"披着马甲的 Smart Beta"典型形态：扣掉已知风格后残差不显著，不能称 alpha。<span class="tag t-verify">【待验证】</span></div>
+  </div>
+  <div class="foot"><span>阈值 |t|&gt;2 为约 5% 显著性；本项目不做 t&gt;1.5 的宽松解释</span><span>来源：reports/factor_orthogonality/report.json → time_series_alpha</span></div>
+</section>
+
+<!-- 6 增量 C -->
+<section class="slide">
+  <div class="kicker">增量在哪 · 口径 C</div>
+  <h2>三路融合：没有跑赢纯技术面，门控是负的</h2>
+  <div class="sub">样本外 pooled RankIC（红=正 / 绿=负）。融合模型定义见第 3 页。</div>
+  <div class="body">
+  <table>
+    <tr><th>模型</th><th class="n">RankIC 均值</th><th style="width:300px">相对标尺（±0.03）</th><th class="n">IC 标准差</th></tr>
+    <tr><td><b>TechOnly</b>（纯量价，对照基准）</td><td class="n up">+0.0188</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:31.3%"></i></div></td><td class="n">0.0711</td></tr>
+    <tr><td>Representation（拼接 7 参数）</td><td class="n up">+0.0172</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:28.6%"></i></div></td><td class="n">0.0682</td></tr>
+    <tr><td>Summation（两侧各 0.5）</td><td class="n up">+0.0131</td><td><div class="bar"><span class="zero"></span><i class="p" style="left:50%;width:21.8%"></i></div></td><td class="n">0.0716</td></tr>
+    <tr><td>Attentive（门控 10 参数）</td><td class="n down">−0.0124</td><td><div class="bar"><span class="zero"></span><i class="n" style="left:29.3%;width:20.7%"></i></div></td><td class="n">0.1317</td></tr>
+    <tr><td><b>TextOnly</b>（纯文本，对照）</td><td class="n down">−0.0222</td><td><div class="bar"><span class="zero"></span><i class="n" style="left:13.0%;width:37.0%"></i></div></td><td class="n">0.1306</td></tr>
+  </table>
+  <div class="verdict"><span class="tag t-fact">事实</span>融合模型（0.0172 / 0.0131）均低于 TechOnly 的 0.0188；Attentive 为负。<span class="tag t-fact">事实</span>门控权重 <span class="mono">attn_mean</span> 在 4 段 walk-forward 中于 0.47–0.69 乱跳，每段训练仅 217–579 条。<span class="tag t-judge">判断</span>10 个可学参数学不到稳定权重，过拟合。<span class="tag t-verify">【待验证】</span></div>
+  </div>
+  <div class="foot"><span>seed：融合 20261130；单因子 42。随机种子全局未统一 = DATA_GAP 已披露</span><span>来源：reports/threeway_fusion/report.json → fusion.*.pooled.rankic_mean</span></div>
+</section>
+
+<!-- 7 增量 B -->
+<section class="slide">
+  <div class="kicker">增量在哪 · 口径 B</div>
+  <h2>能力 vs 红利：16 个组合，选股残差全不显著</h2>
+  <div class="sub">ability = 选股残差（真能力候选）；dividend = timing + style（时点与风格红利）。单位：年化百分点。</div>
+  <div class="body">
+  <table>
+    <tr><th>因子 · 层</th><th class="n">毛收益</th><th class="n">红利</th><th class="n">能力（残差）</th><th class="n">HAC p</th><th>二分裁决</th></tr>
+    <tr><td>vol20 · L1</td><td class="n up">+40.81%</td><td class="n up">+42.58pp</td><td class="n down">−1.78pp</td><td class="n">0.8524</td><td>红利主导</td></tr>
+    <tr><td>strength · L1</td><td class="n up">+25.36%</td><td class="n up">+32.65pp</td><td class="n down">−7.29pp</td><td class="n">0.6057</td><td>红利主导</td></tr>
+    <tr><td>direction · L1</td><td class="n up">+23.53%</td><td class="n up">+8.92pp</td><td class="n up">+14.61pp</td><td class="n">0.5353</td><td>运气/噪声</td></tr>
+    <tr><td>mom20 · L1</td><td class="n up">+1.95%</td><td class="n down">−19.42pp</td><td class="n up">+21.37pp</td><td class="n">0.4204</td><td>运气/噪声</td></tr>
+    <tr><td>Surprise_Score · L2</td><td class="n up">+10.70%</td><td class="n up">+18.65pp</td><td class="n down">−7.95pp</td><td class="n">0.1295</td><td>红利主导</td></tr>
+    <tr><td>Tail_Risk_Flag · L1</td><td class="n down">−27.47%</td><td class="n down">−5.84pp</td><td class="n down">−21.63pp</td><td class="n"><b>0.1059</b></td><td>负选股</td></tr>
+  </table>
+  <div class="verdict"><span class="tag t-fact">事实</span>16 组合 HAC p 最小 = <b>0.1059</b>，无一 &lt; 0.05。<span class="tag t-judge">判断</span>direction · L1 的 +14.61pp 是全表最"实"的选股残差，但 p=0.5353 仍不可声称能力。账面正收益的绝大部分是红利。</div>
+  </div>
+  <div class="foot"><span>恒等式 ability + dividend = 毛收益，误差 5.55e-17；毛收益 − F8 成本 = 净收益</span><span>来源：reports/review/ability_vs_style_split.csv（16 行完整表）</span></div>
+</section>
+
+<!-- 8 失效 1 -->
+<section class="slide">
+  <div class="kicker">什么条件下失效 · 1/2</div>
+  <h2>统计功效与样本区间：最硬的失效条件</h2>
+  <div class="sub">这些不是"改进空间"，是当前结论不可升级为有效性的直接原因。</div>
+  <div class="body">
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag t-gap">DATA_GAP</span>段数不够</h3>
+      <p>F9.1 要求样本外 ≥3 段，实际只有 <b>2024、2025 两段</b>。段数不足 → 稳定性无从检验 → 全部结果<span class="tag t-verify">【待验证】</span>。</p>
+      <p><span class="tag t-fact">事实</span>补到 3 段之前，任何"有效"表述都越界。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag t-fact">事实</span>检验功效低</h3>
+      <p>41 个入场桶，HAC 调整后 16 组合 p 最小 0.1059。</p>
+      <p><span class="tag t-judge">判断</span>p=0.1059 不是"接近显著"，是<b>当前数据测不出来</b>。不能把不显著解释成"没有效应"，也不能解释成"有效但样本小"。</p>
+    </div>
+  </div>
+  <h3>区间反转：同一个因子，换区间就翻脸</h3>
+  <table>
+    <tr><th>检验</th><th class="n">短区间（500 只 / 56 万观测）</th><th class="n">长区间（670 只 / 296 万观测）</th></tr>
+    <tr><td>LIQ20 中性后</td><td class="n">7 因子全不显著</td><td class="n up">t=3.76（过 Bonferroni 2.6）</td></tr>
+    <tr><td>IC 效应量</td><td class="n">0.0137</td><td class="n down">0.0101（t 上升纯靠 n）</td></tr>
+    <tr><td>分年 IC</td><td class="n">—</td><td class="n">2018–2020: 0.0028 / 2024–2025: 0.0003</td></tr>
+  </table>
+  <div class="verdict gapbox"><span class="tag t-judge">判断</span>大样本能把 t 顶过门槛，但效应量趋近零。<b>样本量不是有效性证据</b>；LIQ20 维持<span class="tag t-verify">【待验证】</span>，不得称有效。</div>
+  </div>
+  <div class="foot"><span>宽基成分为当期快照，有幸存者偏差；SIZE 为 close×volume 代理</span><span>来源：notes/研究方法经验_样本量迷思与弱信号.md · reports/broad_factor_test/</span></div>
+</section>
+
+<!-- 9 失效 2 -->
+<section class="slide">
+  <div class="kicker">什么条件下失效 · 2/2</div>
+  <h2>成本、风格依赖、数据缺口：让账面收益蒸发</h2>
+  <div class="sub">即使统计上过关，这三组条件仍会让策略失去可交易性。</div>
+  <div class="body">
+  <h3 style="margin-top:0">① 成本毒打（F8）：扣费后由正转负</h3>
+  <table>
+    <tr><th>因子</th><th class="n">毛 Sharpe</th><th class="n">净 Sharpe</th><th class="n">变化</th></tr>
+    <tr><td>direction</td><td class="n up">0.6185</td><td class="n up">0.4467</td><td class="n down">−0.28</td></tr>
+    <tr><td>strength</td><td class="n up">0.8315</td><td class="n up">0.6181</td><td class="n down">−0.21</td></tr>
+    <tr><td>vol20</td><td class="n up">1.2902</td><td class="n up">1.0796</td><td class="n down">−0.21</td></tr>
+    <tr><td><b>mom20</b></td><td class="n up">0.0452</td><td class="n down">−0.0934</td><td class="n down">正 → 负</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card">
+      <h3 style="margin-top:0">② 风格红利依赖</h3>
+      <p>vol20 · L1 择时依赖度 <b>95.9%</b>；strength · L1 <b>80.1%</b>。剥掉 3 风格后增量仅 0.87pp，风格系数全不显著；4 风格（+size）增量 2.01pp，剥掉 size 后无因子残差归零。</p>
+      <p><span class="tag t-judge">判断</span>高收益不是选股 alpha 证据。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag t-gap">DATA_GAP</span>数据与结构缺口</h3>
+      <p>申万行业 149/464 条事后修订（非当日可知）；每桶每行业常仅 1 只票 → Brinson 行业内选股<b>不可识别</b>，改报集中度；行业中性化未实施。</p>
+      <p>无历史 PB/PE（BP 不可测）、无流通股本（换手率仅代理）、幸存者偏差；实盘仍缺止损、账户 P&amp;L、当前持仓/敞口。</p>
+    </div>
+  </div>
+  </div>
+  <div class="foot"><span>L2 平均绝对净暴露 0.1859–0.2449、最大 0.5000 → 波动缩放 ≠ 市场中性</span><span>来源：reports/cost_model/with_cost/compare.csv · reports/attribution/</span></div>
+</section>
+
+<!-- 10 裁决 -->
+<section class="slide">
+  <div class="kicker">总裁决与观察清单</div>
+  <h2>结论：无已证明增量；什么条件下才会改判</h2>
+  <div class="sub">事实与【判断】分离。下面是改判所需的最低证据，不是"建议做什么交易"。</div>
+  <div class="body">
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag t-fact">事实</span>当前裁决</h3>
+      <ul>
+        <li>8 因子 × 2 层 = 16 组合，选股残差 HAC 全不显著（min p=0.1059）</li>
+        <li>正交 alpha |t| 最大 1.56；融合 RankIC 未超 TechOnly</li>
+        <li>扣费后 mom20 等由正转负；收益主要来自 timing + style</li>
+        <li>全部因子 <b>REJECT</b>；实盘基线 BL-DEFAULT-001 <b>PENDING_USER_CONFIRM</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag t-judge">判断</span>观察清单（改判门槛）</h3>
+      <ul>
+        <li>OOS 补到 <b>≥3 段</b>，解除 F9.1 DATA_GAP</li>
+        <li>正交 alpha <b>|t|&gt;2</b> 且分年效应量稳定，不是靠 n 顶上去</li>
+        <li><b>selection 残差</b> HAC p&lt;0.05（不是 timing/style 带来的收益）</li>
+        <li>扣 F8 成本后仍为正，且 timing 依赖度显著下降</li>
+        <li>补齐止损、账户 P&amp;L、当前持仓/敞口、行业中性化与 PIT 行业映射</li>
+      </ul>
+    </div>
+  </div>
+  <div class="verdict"><span class="tag t-judge">裁决</span>在上述条件满足前，全部结果维持<span class="tag t-verify">【待验证】</span>，不得称"有效"。<b>本演示不含任何加仓/减仓建议</b>；仓位调整走模块 D 风控流程，风控官 VETO 一票否决，参数放宽唯一路径为 RPA 独立审批。</div>
+  <div class="verdict good"><span class="tag t-fact">可复现性</span>换环境解压即用包重跑 01–05：10 步全部 exit=0，<b>180/180 项 PASS，最大绝对误差 0.0</b>（±1e-6 机器比对）。复现成立只证明数字一致，<b>不证明策略有效</b>。</div>
+  </div>
+  <div class="foot"><span>裁决优先级：P0 风控否决 &gt; P1 数据缺口 &gt; P2 收益结论</span><span>来源：outputs/repro_check.json · reports/review/ · README 第 5 节</span></div>
+</section>
+
+</div>
+
+<div class="counter" id="counter"></div>
+<div class="hint">← → 翻页 · 空格下一页 · Home/End 首尾 · Ctrl+P 打印</div>
+<div class="nav">
+  <button id="prev" title="上一页">‹</button>
+  <button id="next" title="下一页">›</button>
+</div>
+
+<script>
+(function(){
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i=0;
+  var counter=document.getElementById('counter');
+  var progress=document.getElementById('progress');
+  var prev=document.getElementById('prev');
+  var next=document.getElementById('next');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    counter.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    var body=slides[i].querySelector('.body'); if(body) body.scrollTop=0;
+  }
+  prev.addEventListener('click',function(){show(i-1)});
+  next.addEventListener('click',function(){show(i+1)});
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)}
+    else if(e.key==='End'){show(slides.length-1)}
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

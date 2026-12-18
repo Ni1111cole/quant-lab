@@ -1,0 +1,135 @@
+# 量化投研基线配置 —— 唯一口径来源
+# 生成: 2026-12-16 | 值来源: scripts/core/ 实际代码 + quant-research-dispatch-hub/references/formulas.md F8/F13
+# 规则: 所有数字为研究脚本当前实际值；改动必须留痕并同步报告口径卡。禁止用估算值静默填充。
+
+version: "1.0.0"
+project_root: "."   # 相对仓库根；运行时由脚本 __file__ 推导，禁止写死绝对路径
+baseline_id: "BL-DEFAULT-001"
+baseline_status: "PENDING_USER_CONFIRM"   # 实盘基线待用户确认，研究基准已生效
+
+environment:
+  python: "python3"   # 换环境用系统 python3；版本锁在 requirements.txt
+  data_source_priority: ["tushare", "akshare"]
+  tushare_token_configured: false
+  actual_primary_source: "akshare"
+  source_note: "A股后复权走 akshare stock_zh_a_daily(adjust='hfq')，实为新浪源；东财 push2his 被沙箱拦截；腾讯 newfqkline 复权有缺陷禁用"
+
+# ---------------------------------------------------------------------------
+# 交易成本（F8 钉死口径）—— 两套并存，裁决前不得静默选边
+# ---------------------------------------------------------------------------
+cost_model:
+  standard: "F8"
+  commission_rate: 0.00025        # 万2.5，双边
+  commission_min_cny: 5.0         # 元/笔
+  stamp_tax_rate: 0.0005          # 卖出千0.5，仅卖出侧
+  transfer_fee_rate: 0.00001      # 过户费万0.1
+  slippage_rate: 0.001            # 0.1% 双边，买×1.001 / 卖×0.999
+  transfer_fee_mode: "F8_EXAMPLE" # 默认：买入侧漏算过户费，复现 F8 数字示例 3.01‰
+  alternate_mode: "F8_STRICT"     # 严格双边过户费，往返 3.02‰
+  round_trip_bps_example: 3.01
+  round_trip_bps_strict: 3.02
+  caveat: "F8 表格写「过户费双边」但数字示例买入侧漏算。两套都算、差额显式披露；最终选哪套由用户裁决"
+  excluded: ["冲击成本", "借券费", "涨跌停无法成交", "停牌无法成交"]
+
+# ---------------------------------------------------------------------------
+# 样本切分与年化
+# ---------------------------------------------------------------------------
+oos:
+  primary_train_start: "2023-01-01"
+  primary_train_end: "2023-12-31"
+  primary_split: "2024-01-01"
+  periods:
+    - {name: "OOS1", start: "2024-01-01", end: "2024-12-31"}
+    - {name: "OOS2", start: "2025-01-01", end: "2025-12-31"}
+  walk_forward_first_oos: "2023-02-13"   # scripts/core/backtest_factors.py 用，与主切分不同，跨报告需显式说明
+  n_events: 464
+  n_buckets: 41
+  required_min_segments: 3               # F9.1
+  actual_segments: 2
+  segment_status: "DATA_GAP: 2 < 3，全部结果标【待验证】"
+  direction_rule: "方向由 OOS 开始前训练期 IC 决定，无未来函数"
+
+annualization:
+  factor_from_research: 31.32897489539749   # reports/full_backtest/performance.csv 的 af 列
+  factor_definition: "n_buckets / span_years（scripts/core/param_matrix.py:205）"
+  trading_days_per_year: 252
+  risk_free_rate: 0.0
+
+# ---------------------------------------------------------------------------
+# 随机种子 —— 全局未钉死，显式披露
+# ---------------------------------------------------------------------------
+random_seed:
+  orchestration_default: 42
+  observed_in_code:
+    "scripts/core/factor_rev.py": 42
+    "scripts/core/threeway_fusion.py": 20261130
+  status: "DATA_GAP: 原脚本各自硬编码，无全局统一种子。编排层默认42，未改原脚本"
+
+# ---------------------------------------------------------------------------
+# 风控阈值 —— 未经 RPA 独立审批不得放宽
+# ---------------------------------------------------------------------------
+risk:
+  structural:
+    per_trade_risk_max: 0.01          # 单笔风险 ≤ 总资产 1%
+    daily_drawdown_limit: 0.03        # 单日回撤 3% 熔断，触发当日禁新开仓
+    stop_loss_required: true          # 无止损价+止损逻辑禁开仓
+  adjustable:
+    max_positions: 10
+    max_single_weight: 0.20
+    max_sector_exposure: 0.30
+    gross_cap: 1.0
+    leverage_cap: 1.0
+    target_annual_vol: 0.15
+  missing_param_policy: "按最严默认值执行"
+  veto_rule: "P0 风控否决 > P1 数据缺口 > P2 收益结论；风控 VETO 不可被收益结论覆盖"
+  param_change_path: "仅 RPA 独立审批，见 quant-risk-officer/references/risk-param-adjustment.md"
+  current_verdict: "REJECT_ALL —— 8 因子全部未过门禁"
+
+# ---------------------------------------------------------------------------
+# 因子清单（8 个）
+# ---------------------------------------------------------------------------
+factors:
+  names: ["direction", "strength", "Surprise_Score", "Purity_Score", "Tail_Risk_Flag", "mom20", "rev5", "vol20"]
+  labels:
+    direction: "预告方向（文本）"
+    strength: "预告强度（文本）"
+    Surprise_Score: "超预期标注（文本）"
+    Purity_Score: "一次性项目纯度（文本）"
+    Tail_Risk_Flag: "尾部风险标注（文本）"
+    mom20: "20日动量"
+    rev5: "5日反转"
+    vol20: "20日波动"
+  layers:
+    L1_baseline: "无风控约束研究组合"
+    L2_constrained: "F13 风控约束后组合（前10只/单票20%/gross≤1/目标波动15%）"
+  ability_significance: "16个（因子×层）选股残差 HAC 检验全部不显著，最小 p=0.106；无已证明能力"
+
+# ---------------------------------------------------------------------------
+# 数据资产
+# ---------------------------------------------------------------------------
+data:
+  raw: "data/raw"                 # sina_qfq/ tencent/ broad_universe.csv
+  processed: "data/processed"     # 软链接→ cleaned/ export/ forecast_ext/ broad_hfq/ csi500_hfq/ raw_hfq/
+  event_panel: "reports/cost_model/event_panel.csv"
+  price_panel: "data/export/后复权日线_229只_合并.csv"
+  industry_map:
+    source: "akshare.stock_industry_clf_hist_sw()（申万宏源官方历史分类，无参调用）"
+    kind: "point-in-time，按 start_date <= entry_date 取当日生效三级行业码"
+    name_table: "data/export/申万2021行业代码对照表.csv（BigQuant cn_stock_industry 页内嵌表）"
+    coverage: "229/229 只票，464/464 事件（100%）"
+    caveat: "149/464 条 update_time 晚于入场日（事后修订），无法还原当日可知版本"
+  known_gaps:
+    - "无历史 PB/PE，BP 估值因子 DATA_GAP；新浪当前 pb 有前视偏差，禁用"
+    - "000972@2025-01-27 成交量连续停牌 NaN，size_proxy 未填充、4风格模型剔除该条"
+    - "无换手率字段、幸存者偏差（宽基面板为当期成分快照）"
+    - "L1 仓位择时序列缺失：bucket_risk_audit 仅含 L2"
+
+# ---------------------------------------------------------------------------
+# 输出
+# ---------------------------------------------------------------------------
+output:
+  reports_dir: "reports"          # 历史研究产物，原样保留
+  outputs_dir: "outputs"          # 聚合视图（本仓库结构新增）
+  figures_dir: "outputs/figures"
+  decision_status: "REJECT_ALL"
+  advice_policy: "报告禁止直接给加仓/减仓建议；仓位调整走模块 D 风控流程"
